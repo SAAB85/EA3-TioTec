@@ -10,10 +10,18 @@ import com.example.apptiotec_n.model.Accion
 import com.example.apptiotec_n.model.Evaluacion
 import com.example.apptiotec_n.model.Perfil
 import com.example.apptiotec_n.model.Respuesta
+import com.example.apptiotec_n.model.Usuario
 
 @Database(
-    entities = [Perfil::class, Evaluacion::class, Respuesta::class, Accion::class, ConsejoEntity::class],
-    version = 2,
+    entities = [
+        Perfil::class,
+        Evaluacion::class,
+        Respuesta::class,
+        Accion::class,
+        ConsejoEntity::class,
+        Usuario::class
+    ],
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -23,6 +31,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun respuestaDao(): RespuestaDao
     abstract fun accionDao(): AccionDao
     abstract fun consejoDao(): ConsejoDao
+    abstract fun usuarioDao(): UsuarioDao
 
     companion object {
         @Volatile
@@ -41,6 +50,21 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Versión 3: agrega la tabla de usuarios (login y roles) sin borrar los datos anteriores.
+        private val MIGRACION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `usuarios` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`nombre` TEXT NOT NULL, " +
+                        "`correo` TEXT NOT NULL, " +
+                        "`contrasena` TEXT NOT NULL, " +
+                        "`palabraClave` TEXT NOT NULL, " +
+                        "`rol` TEXT NOT NULL)"
+                )
+            }
+        }
+
         fun obtener(context: Context): AppDatabase =
             instancia ?: synchronized(this) {
                 instancia ?: Room.databaseBuilder(
@@ -48,7 +72,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "tiotec.db"
                 )
-                    .addMigrations(MIGRACION_1_2)
+                    .addMigrations(MIGRACION_1_2, MIGRACION_2_3)
                     .build()
                     .also { instancia = it }
             }

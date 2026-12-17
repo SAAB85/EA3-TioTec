@@ -5,7 +5,9 @@ sealed class NavigationEvent {
         val route: Screen,
         val popUpToRoute: Screen? = null,
         val inclusive: Boolean = false,
-        val singleTop: Boolean = false
+        val singleTop: Boolean = false,
+        // true = borra todas las pantallas anteriores (al iniciar o cerrar sesión)
+        val limpiarPila: Boolean = false
     ) : NavigationEvent()
 
     data object PopBackStack : NavigationEvent()

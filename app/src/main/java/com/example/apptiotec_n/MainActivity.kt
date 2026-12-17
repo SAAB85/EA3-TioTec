@@ -21,9 +21,14 @@ import com.example.apptiotec_n.ui.screens.ConsejosServidorScreen
 import com.example.apptiotec_n.ui.screens.EvaluacionScreen
 import com.example.apptiotec_n.ui.screens.HistorialScreen
 import com.example.apptiotec_n.ui.screens.HomeScreen
+import com.example.apptiotec_n.ui.screens.LoginScreen
 import com.example.apptiotec_n.ui.screens.ProfileScreen
+import com.example.apptiotec_n.ui.screens.RecuperarScreen
+import com.example.apptiotec_n.ui.screens.RegistroScreen
 import com.example.apptiotec_n.ui.screens.ResultadoScreen
 import com.example.apptiotec_n.ui.screens.SettingsScreen
+import com.example.apptiotec_n.ui.screens.UsuariosScreen
+import com.example.apptiotec_n.ui.theme.AppTioTec_NTheme
 import com.example.apptiotec_n.viewmodel.MainViewModel
 import kotlinx.coroutines.flow.collectLatest
 
@@ -31,7 +36,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            // Tema propio de TioTec (colores en ui/theme/Color.kt)
+            AppTioTec_NTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -45,6 +51,9 @@ class MainActivity : ComponentActivity() {
                             when (event) {
                                 is NavigationEvent.NavigateTo -> {
                                     navController.navigate(event.route.route) {
+                                        if (event.limpiarPila) {
+                                            popUpTo(navController.graph.id) { inclusive = true }
+                                        }
                                         event.popUpToRoute?.let {
                                             popUpTo(it.route) {
                                                 inclusive = event.inclusive
@@ -64,9 +73,21 @@ class MainActivity : ComponentActivity() {
                     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                         NavHost(
                             navController = navController,
-                            startDestination = Screen.Home.route,
+                            startDestination = Screen.Login.route,
                             modifier = Modifier.padding(innerPadding)
                         ) {
+                            composable(route = Screen.Login.route) {
+                                LoginScreen(viewModel = viewModel)
+                            }
+                            composable(route = Screen.Registro.route) {
+                                RegistroScreen(viewModel = viewModel)
+                            }
+                            composable(route = Screen.Recuperar.route) {
+                                RecuperarScreen(viewModel = viewModel)
+                            }
+                            composable(route = Screen.Usuarios.route) {
+                                UsuariosScreen(viewModel = viewModel)
+                            }
                             composable(route = Screen.Home.route) {
                                 HomeScreen(navController = navController, viewModel = viewModel)
                             }
