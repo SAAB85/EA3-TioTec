@@ -3,6 +3,7 @@ package com.example.apptiotec_n.data.remote
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+// Conexión a la API externa
 /**
  * Cliente HTTP único para la API REST de consejos.
  *

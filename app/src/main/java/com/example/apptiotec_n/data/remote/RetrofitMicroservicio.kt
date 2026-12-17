@@ -3,6 +3,7 @@ package com.example.apptiotec_n.data.remote
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+// Conexión al microservicio
 /**
  * Cliente HTTP del microservicio Spring Boot de TioTec.
  *

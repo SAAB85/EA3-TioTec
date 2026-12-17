@@ -7,6 +7,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
+// DAO de consejos (cache API externa)
 // Persistencia local con Room
 @Dao
 interface ConsejoDao {

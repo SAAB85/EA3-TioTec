@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.apptiotec_n.viewmodel.MainViewModel
 import com.example.apptiotec_n.viewmodel.UsuariosViewModel
 
+// Pantalla de usuarios (solo admin)
 /** Pantalla exclusiva del Administrador: lista de usuarios y su rol. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

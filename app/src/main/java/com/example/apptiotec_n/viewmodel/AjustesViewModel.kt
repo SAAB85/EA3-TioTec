@@ -44,6 +44,7 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
         )
     }
 
+    // Validar ajustes
     fun validarFormulario(): Boolean {
         val hora = _uiState.value.horaRecordatorio.trim()
         val formato = Regex("^([01][0-9]|2[0-3]):[0-5][0-9]$")
@@ -59,6 +60,7 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
         return error == null
     }
 
+    // Guardar ajustes en DataStore
     fun guardar() {
         if (!validarFormulario()) return
 
@@ -85,6 +87,7 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
         _uiState.value = _uiState.value.copy(guardado = false)
     }
 
+    // Probar notificación
     fun probarRecordatorio() {
         mostrarRecordatorio(
             getApplication(),

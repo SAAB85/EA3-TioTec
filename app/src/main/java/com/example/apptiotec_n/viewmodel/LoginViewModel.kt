@@ -57,6 +57,7 @@ class LoginViewModel(
         )
     }
 
+    // Validar formulario de login
     fun validarFormulario(): Boolean {
         val estado = _uiState.value
         val errorCorreo = when {
@@ -78,6 +79,7 @@ class LoginViewModel(
         return errorCorreo == null && errorContrasena == null
     }
 
+    // Iniciar sesión
     fun ingresar() {
         if (!validarFormulario()) return
 

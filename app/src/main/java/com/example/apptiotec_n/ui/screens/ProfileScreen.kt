@@ -45,6 +45,7 @@ fun ProfileScreen(
     val niveles = listOf("Básico", "Intermedio", "Avanzado")
     val contexto = LocalContext.current
 
+    // Abrir galería para elegir foto
     val selectorImagen = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->

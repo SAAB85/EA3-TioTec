@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "ajustes")
 
+// DataStore de ajustes
 class AjustesRepository(private val context: Context) {
 
     private val claveRecordatorio = booleanPreferencesKey("recordatorio_activo")

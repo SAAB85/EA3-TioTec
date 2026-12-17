@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 
 const val CANAL_RECORDATORIOS = "recordatorios"
 
+// Recurso nativo notificaciónes: canal
 fun crearCanalRecordatorios(contexto: Context) {
     val canal = NotificationChannel(
         CANAL_RECORDATORIOS,
@@ -25,6 +26,7 @@ fun crearCanalRecordatorios(contexto: Context) {
     administrador.createNotificationChannel(canal)
 }
 
+// Permiso de notificaciónes
 fun tienePermisoDeNotificaciones(contexto: Context): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
 
@@ -35,6 +37,7 @@ fun tienePermisoDeNotificaciones(contexto: Context): Boolean {
     return estado == PackageManager.PERMISSION_GRANTED
 }
 
+// Mostrar notificación
 @SuppressLint("MissingPermission") // tienePermisoDeNotificaciones() ya valida POST_NOTIFICATIONS
 fun mostrarRecordatorio(contexto: Context, hora: String) {
     if (!tienePermisoDeNotificaciones(contexto)) return

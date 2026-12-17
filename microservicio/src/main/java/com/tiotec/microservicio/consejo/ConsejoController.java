@@ -15,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+// Controlador REST de consejos
 @RestController
 @RequestMapping("/api/consejos")
 public class ConsejoController {
@@ -25,23 +26,27 @@ public class ConsejoController {
         this.repository = repository;
     }
 
+    // GET listar consejos
     @GetMapping
     public List<Consejo> listar() {
         return repository.findAll();
     }
 
+    // GET buscar consejo por id
     @GetMapping("/{id}")
     public Consejo obtener(@PathVariable Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Consejo no encontrado"));
     }
 
+    // POST crear consejo
     @PostMapping
     public ResponseEntity<Consejo> crear(@Valid @RequestBody Consejo consejo) {
         consejo.setId(null);
         return ResponseEntity.status(HttpStatus.CREATED).body(repository.save(consejo));
     }
 
+    // PUT editar consejo
     @PutMapping("/{id}")
     public Consejo actualizar(@PathVariable Long id, @Valid @RequestBody Consejo consejo) {
         if (!repository.existsById(id)) {
@@ -51,6 +56,7 @@ public class ConsejoController {
         return repository.save(consejo);
     }
 
+    // DELETE eliminar consejo
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         if (!repository.existsById(id)) {

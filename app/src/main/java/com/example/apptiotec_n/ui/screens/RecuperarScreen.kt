@@ -21,6 +21,7 @@ import com.example.apptiotec_n.viewmodel.MainViewModel
 import com.example.apptiotec_n.viewmodel.RecuperarViewModel
 import kotlinx.coroutines.delay
 
+// Pantalla recuperar contraseña
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecuperarScreen(

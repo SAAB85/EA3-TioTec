@@ -22,6 +22,7 @@ import com.example.apptiotec_n.viewmodel.MainViewModel
 import com.example.apptiotec_n.viewmodel.RegistroViewModel
 import kotlinx.coroutines.delay
 
+// Pantalla de registro
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegistroScreen(

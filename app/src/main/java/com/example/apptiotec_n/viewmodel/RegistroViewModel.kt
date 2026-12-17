@@ -74,6 +74,7 @@ class RegistroViewModel(
         )
     }
 
+    // Validar formulario de registro
     fun validarFormulario(): Boolean {
         val estado = _uiState.value
         val errores = RegistroErrores(
@@ -113,6 +114,7 @@ class RegistroViewModel(
             errores.palabraClave == null
     }
 
+    // Registrar usuario
     fun registrar() {
         if (!validarFormulario()) return
 

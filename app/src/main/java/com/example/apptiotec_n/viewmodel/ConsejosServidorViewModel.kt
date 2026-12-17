@@ -33,6 +33,7 @@ class ConsejosServidorViewModel(
         cargar()
     }
 
+    // Listar consejos del microservicio
     fun cargar() {
         viewModelScope.launch {
             _uiState.update { it.copy(cargando = true, error = null) }
@@ -51,6 +52,7 @@ class ConsejosServidorViewModel(
         }
     }
 
+    // Guardar consejo en el microservicio (crear o editar)
     fun guardar(consejo: ConsejoServidor) {
         viewModelScope.launch {
             _uiState.update { it.copy(guardando = true, error = null) }
@@ -76,6 +78,7 @@ class ConsejosServidorViewModel(
         }
     }
 
+    // Eliminar consejo del microservicio
     fun eliminar(id: Long) {
         viewModelScope.launch {
             _uiState.update { it.copy(error = null) }

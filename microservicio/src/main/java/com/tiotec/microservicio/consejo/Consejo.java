@@ -6,6 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 
+// Entidad Consejo (tabla en H2)
 @Entity
 public class Consejo {
 

@@ -24,6 +24,7 @@ import com.example.apptiotec_n.model.Usuario
     version = 3,
     exportSchema = false
 )
+// Base de datos local Room
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun perfilDao(): PerfilDao

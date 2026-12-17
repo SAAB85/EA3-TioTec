@@ -55,6 +55,7 @@ import com.example.apptiotec_n.model.Rol
 import com.example.apptiotec_n.viewmodel.ConsejosServidorViewModel
 import com.example.apptiotec_n.viewmodel.MainViewModel
 
+// Pantalla consejos del microservicio
 /**
  * Lista los consejos guardados en el microservicio Spring Boot y permite
  * crearlos, editarlos y eliminarlos. Cada acción llama a la API REST
@@ -340,6 +341,7 @@ private fun TarjetaConsejoServidor(
     }
 }
 
+// Formulario de consejo
 @Composable
 private fun FormularioConsejoDialog(
     consejo: ConsejoServidor?,
@@ -415,6 +417,7 @@ private fun FormularioConsejoDialog(
     )
 }
 
+// Confirmar eliminar consejo
 @Composable
 private fun ConfirmarEliminarDialog(
     consejo: ConsejoServidor,

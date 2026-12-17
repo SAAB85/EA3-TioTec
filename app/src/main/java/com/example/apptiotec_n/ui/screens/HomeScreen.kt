@@ -24,6 +24,7 @@ import com.example.apptiotec_n.navigation.Screen
 import com.example.apptiotec_n.viewmodel.MainViewModel
 import kotlinx.coroutines.launch
 
+// Pantalla de inicio
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -122,6 +123,7 @@ fun HomeScreen(
     ) {
         Scaffold(
             topBar = {
+                // Barra superior del inicio
                 TopAppBar(
                     title = { Text("TíoTec - Inicio") },
                     expandedHeight = 48.dp,

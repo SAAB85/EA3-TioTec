@@ -28,6 +28,7 @@ class ConsejosRepository(
     fun observarUltimaActualizacion(): Flow<Long?> =
         consejoDao.observarUltimaActualizacion()
 
+    // Sincronizar API externa con Room
     /**
      * Descarga los consejos desde la API y reemplaza la copia local en una sola
      * transacción, para que la pantalla siempre muestre datos completos.

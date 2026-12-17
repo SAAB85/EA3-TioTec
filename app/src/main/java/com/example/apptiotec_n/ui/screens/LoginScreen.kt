@@ -31,6 +31,7 @@ import com.example.apptiotec_n.navigation.Screen
 import com.example.apptiotec_n.viewmodel.LoginViewModel
 import com.example.apptiotec_n.viewmodel.MainViewModel
 
+// Pantalla de login
 @Composable
 fun LoginScreen(
     viewModel: MainViewModel,
@@ -114,6 +115,7 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
+        // Animación mensaje de error
         AnimatedVisibility(visible = estado.mensajeError != null) {
             Text(
                 text = estado.mensajeError ?: "",

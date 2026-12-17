@@ -46,6 +46,7 @@ class RecuperarViewModel(
         _uiState.value = _uiState.value.copy(nuevaContrasena = valor, errorNuevaContrasena = null)
     }
 
+    // Validar formulario de recuperar contraseña
     fun validarFormulario(): Boolean {
         val estado = _uiState.value
         val errorCorreo = if (!esCorreoValido(estado.correo)) "Ingresa un correo válido" else null
@@ -69,6 +70,7 @@ class RecuperarViewModel(
         return errorCorreo == null && errorPalabraClave == null && errorNuevaContrasena == null
     }
 
+    // Recuperar contraseña
     fun recuperar() {
         if (!validarFormulario()) return
 

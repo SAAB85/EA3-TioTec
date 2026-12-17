@@ -32,6 +32,7 @@ private val LightColorScheme = lightColorScheme(
     surface = TioTecFondo
 )
 
+// Tema propio de TioTec
 @Composable
 fun AppTioTec_NTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

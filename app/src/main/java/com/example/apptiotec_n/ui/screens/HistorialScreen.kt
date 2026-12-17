@@ -245,6 +245,7 @@ private fun TarjetaEvaluacion(
                 )
             }
 
+            // Animación detalle del historial
             AnimatedVisibility(visible = expandida) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider()

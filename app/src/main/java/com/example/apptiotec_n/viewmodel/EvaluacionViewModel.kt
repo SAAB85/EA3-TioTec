@@ -32,6 +32,7 @@ class EvaluacionViewModel(
         )
     }
 
+    // Validar evaluación
     fun validarFormulario(): Boolean {
         val estado = _uiState.value
         val faltantes = Pregunta.lista
@@ -51,6 +52,7 @@ class EvaluacionViewModel(
         return faltantes.isEmpty()
     }
 
+    // Calcular puntaje y guardar evaluación
     fun finalizar() {
         if (!validarFormulario()) return
 

@@ -71,6 +71,7 @@ class PerfilViewModel(
         )
     }
 
+    // Validar formulario de perfil
     fun validarFormulario(): Boolean {
         val estado = _uiState.value
         val errores = PerfilErrores(
@@ -104,6 +105,7 @@ class PerfilViewModel(
             errores.sistemaOperativo == null
     }
 
+    // Guardar perfil en Room
     fun guardarPerfil() {
         if (!validarFormulario()) return
 

@@ -44,6 +44,7 @@ class ConsejosViewModel(
         }
     }
 
+    // Traer consejos de la API externa
     fun sincronizar() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(sincronizando = true, error = null)

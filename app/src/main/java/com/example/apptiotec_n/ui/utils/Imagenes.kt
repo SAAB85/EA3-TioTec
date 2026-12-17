@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import java.io.File
 
+// Recurso nativo galería: copiar foto
 fun copiarImagenAlPerfil(contexto: Context, origen: Uri): String? {
     val destino = File(contexto.filesDir, "foto_perfil.jpg")
 

@@ -14,13 +14,17 @@ class ConsejosServidorRepository(
     private val api: ConsejoApiService = RetrofitMicroservicio.api
 ) {
 
+    // Pedir lista al microservicio
     suspend fun listar(): List<ConsejoServidor> = api.listar()
 
+    // Crear consejo en el microservicio
     suspend fun crear(consejo: ConsejoServidor): ConsejoServidor =
         api.crear(consejo)
 
+    // Editar consejo en el microservicio
     suspend fun actualizar(consejo: ConsejoServidor): ConsejoServidor =
         api.actualizar(consejo.id, consejo)
 
+    // Borrar consejo en el microservicio
     suspend fun eliminar(id: Long) = api.eliminar(id)
 }

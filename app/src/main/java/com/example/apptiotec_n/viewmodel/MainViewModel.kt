@@ -23,6 +23,7 @@ class MainViewModel : ViewModel() {
     private val _usuarioActual = MutableStateFlow<Usuario?>(null)
     val usuarioActual: StateFlow<Usuario?> = _usuarioActual.asStateFlow()
 
+    // Guardar sesión del usuario
     fun iniciarSesion(usuario: Usuario) {
         _usuarioActual.value = usuario
         viewModelScope.launch {
@@ -30,6 +31,7 @@ class MainViewModel : ViewModel() {
         }
     }
 
+    // Cerrar sesión
     fun cerrarSesion() {
         _usuarioActual.value = null
         viewModelScope.launch {

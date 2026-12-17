@@ -112,6 +112,7 @@ fun EvaluacionScreen(
                                 )
                             }
                         }
+                        // Animación error de pregunta
                         AnimatedVisibility(visible = tieneError) {
                             Text(
                                 text = "Falta responder esta pregunta",

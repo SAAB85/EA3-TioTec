@@ -63,6 +63,7 @@ fun SettingsScreen(
         mutableStateOf(tienePermisoDeNotificaciones(contexto))
     }
 
+    // Pedir permiso de notificaciónes
     val pedirPermiso = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { concedido ->

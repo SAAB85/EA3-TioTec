@@ -16,10 +16,12 @@ class TioTecRepository(private val baseDatos: AppDatabase) {
     val evaluaciones: Flow<List<Evaluacion>> = baseDatos.evaluacionDao().observarTodas()
     val ultimaEvaluacion: Flow<Evaluacion?> = baseDatos.evaluacionDao().observarUltima()
 
+    // Guardar perfil en la base local
     suspend fun guardarPerfil(perfil: Perfil) {
         baseDatos.perfilDao().guardar(perfil)
     }
 
+    // Guardar evaluación en la base local
     suspend fun guardarEvaluacion(
         evaluacion: Evaluacion,
         respuestas: List<Respuesta>,

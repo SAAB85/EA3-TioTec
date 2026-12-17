@@ -71,6 +71,7 @@ class MainActivity : ComponentActivity() {
 
                     // Contenedor principal de rutas con Scaffold
                     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                        // Navegación entre pantallas
                         NavHost(
                             navController = navController,
                             startDestination = Screen.Login.route,

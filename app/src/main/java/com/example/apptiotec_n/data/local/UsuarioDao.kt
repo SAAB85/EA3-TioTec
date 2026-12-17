@@ -7,6 +7,7 @@ import androidx.room.Update
 import com.example.apptiotec_n.model.Usuario
 import kotlinx.coroutines.flow.Flow
 
+// DAO de usuarios
 @Dao
 interface UsuarioDao {
 
