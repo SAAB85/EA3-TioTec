@@ -15,6 +15,7 @@ import retrofit2.http.Path
  */
 interface ConsejoApiService {
 
+    // Endpoints del microservicio Spring Boot
     @GET("api/consejos")
     suspend fun listar(): List<ConsejoServidor>
 

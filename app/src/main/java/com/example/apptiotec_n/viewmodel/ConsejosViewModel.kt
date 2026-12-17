@@ -24,6 +24,7 @@ class ConsejosViewModel(
 
     init {
         observarCache()
+        // Sincroniza con la API externa al abrir la pantalla
         sincronizar()
     }
 

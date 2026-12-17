@@ -11,6 +11,7 @@ import retrofit2.converter.gson.GsonConverterFactory
  */
 object RetrofitInstance {
 
+    // API externa (JSONPlaceholder): URL base de los posts de prueba
     private const val BASE_URL = "https://jsonplaceholder.typicode.com/"
 
     val api: ApiService by lazy {

@@ -5,6 +5,7 @@ import retrofit2.http.GET
 
 interface ApiService {
 
+    // Consumo de la API externa: GET /posts
     @GET("posts")
     suspend fun obtenerConsejos(): List<Consejo>
 }

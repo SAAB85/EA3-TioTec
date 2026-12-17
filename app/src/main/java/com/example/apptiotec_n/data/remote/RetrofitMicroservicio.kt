@@ -22,6 +22,7 @@ import retrofit2.converter.gson.GsonConverterFactory
  */
 object RetrofitMicroservicio {
 
+    // Microservicio Spring Boot: requiere "adb reverse tcp:8080 tcp:8080"
     private const val BASE_URL = "http://127.0.0.1:8080/"
 
     val api: ConsejoApiService by lazy {

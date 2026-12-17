@@ -33,6 +33,7 @@ class ConsejosRepository(
      * transacción, para que la pantalla siempre muestre datos completos.
      */
     suspend fun sincronizar(): Int {
+        // Descarga desde la API externa y reemplaza la copia local
         val remotos = api.obtenerConsejos()
         val ahora = System.currentTimeMillis()
         consejoDao.reemplazarTodos(remotos.map { it.aEntidad(ahora) })
