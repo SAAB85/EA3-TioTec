@@ -124,6 +124,7 @@ fun HomeScreen(
             topBar = {
                 TopAppBar(
                     title = { Text("TíoTec - Inicio") },
+                    expandedHeight = 48.dp,
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
                             Icon(Icons.Default.Menu, contentDescription = "Menú lateral")
