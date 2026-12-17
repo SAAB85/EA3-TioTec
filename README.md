@@ -224,7 +224,9 @@ microservicio usan `@SpringBootTest` con MockMvc y H2 en memoria.
 ## Planificación
 
 El avance y el reparto de tareas se registran en el tablero de Trello del equipo:
-https://trello.com/b/f0eKbBfy/ep2-tiotec
+https://trello.com/b/adSxkuOb/tiotec-ep4-ep5
+
+Tablero anterior (EP2): https://trello.com/b/f0eKbBfy/ep2-tiotec
 
 ## Estado del proyecto
 
