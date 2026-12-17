@@ -6,7 +6,7 @@ hábitos de respaldo, actualización, autenticación y recuperación de cuentas,
 recomendaciones claras para reducir riesgos.
 
 Proyecto académico de la asignatura **DSY1105 — Desarrollo de Aplicaciones Móviles**,
-Evaluación Parcial 4 (Experiencia de Aprendizaje 3), DUOC UC.
+Evaluación Final Transversal (EFT), DUOC UC.
 
 ## Repositorio
 
@@ -21,6 +21,12 @@ https://github.com/SAAB85/EA3-TioTec
 
 ## Funcionalidades
 
+- **Inicio de sesión:** correo y contraseña validados en el ViewModel. Las contraseñas se
+  guardan con hash SHA-256, nunca en texto plano.
+- **Registro de usuarios:** nombre, correo, contraseña (con confirmación) y palabra clave de
+  recuperación. Las cuentas nuevas quedan con el rol Cliente.
+- **Recuperación de contraseña:** con el correo y la palabra clave elegida al registrarse.
+- **4 roles con privilegios diferenciados** (ver tabla más abajo).
 - **Perfil de prueba:** alias, nivel de experiencia digital, dispositivo y sistema operativo,
   con validación campo por campo.
 - **Evaluación preventiva:** preguntas por categoría (respaldos, actualizaciones,
@@ -43,6 +49,30 @@ https://github.com/SAAB85/EA3-TioTec
 
 Todos los datos son ficticios. La aplicación no registra información real, sensible ni de
 menores.
+
+## Roles de usuario
+
+| Permiso | Administrador | Técnico | Cliente | Invitado |
+|---|---|---|---|---|
+| Evaluación y consejos | sí | sí | sí | sí |
+| Ver historial | sí | sí | sí | no |
+| Editar perfil | sí | sí | sí | no |
+| Crear y editar consejos del microservicio | sí | sí | no | no |
+| Eliminar consejos del microservicio | sí | no | no | no |
+| Ver usuarios registrados | sí | no | no | no |
+
+Los roles están en `model/Rol.kt`: una clase sellada de la que hereda cada rol, y cada uno
+sobrescribe solo los permisos que tiene (herencia y polimorfismo).
+
+Usuarios de prueba (se crean la primera vez que se abre la app). Contraseña de todos:
+`tiotec123`; palabra clave de recuperación: `tiotec`.
+
+| Correo | Rol |
+|---|---|
+| admin@tiotec.cl | Administrador |
+| tecnico@tiotec.cl | Técnico |
+| cliente@tiotec.cl | Cliente |
+| invitado@tiotec.cl | Invitado |
 
 ## Arquitectura
 
@@ -89,7 +119,8 @@ ConsejosScreen (Compose)
 4. Si la API falla, la lista guardada se conserva y la pantalla muestra un aviso con opción de
    reintentar.
 5. La base de datos sube a la versión 2 con una migración que crea la tabla `consejos`, sin
-   borrar los datos anteriores de perfil, evaluaciones e historial.
+   borrar los datos anteriores de perfil, evaluaciones e historial. La versión 3 agrega la
+   tabla `usuarios` del inicio de sesión, también sin borrar nada.
 
 ## Microservicio de consejos
 
@@ -172,7 +203,7 @@ entrega sí los incluye junto al APK firmado, como pide la rúbrica (IE3.3.1).
 ## Pruebas
 
 ```
-./gradlew :app:testDebugUnitTest    # 32 pruebas unitarias de la app
+./gradlew :app:testDebugUnitTest    # 58 pruebas unitarias de la app
 cd microservicio && mvn test        # 6 pruebas del microservicio
 ```
 
@@ -199,9 +230,11 @@ https://trello.com/b/f0eKbBfy/ep2-tiotec
 
 | Indicador | Estado |
 |---|---|
-| Interfaz y navegación | `NavHost` con Home, Perfil, Evaluación, Resultado, Historial y Ajustes |
-| Formularios validados | Perfil con 4 campos y evaluación con 10 preguntas, con error por campo |
-| Validación desacoplada | Validación en `PerfilViewModel`, `EvaluacionViewModel` y `AjustesViewModel` |
+| Interfaz y navegación | `NavHost` con Login, Registro, Recuperar, Home, Perfil, Evaluación, Resultado, Historial, Ajustes, Consejos y Usuarios |
+| Login y roles | Inicio de sesión, registro, recuperación de contraseña y 4 roles con permisos distintos |
+| Personalización visual | Tema propio de TioTec (verde azulado, azul y ámbar), logo y nombre de la app |
+| Formularios validados | Login, registro, recuperación, perfil, consejo del microservicio y evaluación con 10 preguntas, con error por campo |
+| Validación desacoplada | Validación en `LoginViewModel`, `RegistroViewModel`, `RecuperarViewModel`, `PerfilViewModel`, `EvaluacionViewModel`, `AjustesViewModel` y `ConsejosServidorViewModel` |
 | Animaciones | Errores de la evaluación, checklist del resultado, aviso de guardado y detalle del historial, todas con `AnimatedVisibility` |
 | Modularidad y persistencia local | Room para perfil, evaluaciones, respuestas y checklist; DataStore para los ajustes del recordatorio; el historial se lee desde la base local |
 | GitHub y Trello | Repositorio y tablero activos |
@@ -209,7 +242,7 @@ https://trello.com/b/f0eKbBfy/ep2-tiotec
 | Consumo de API REST | `ApiService` + `RetrofitInstance` consumen JSONPlaceholder; `ConsejosScreen` con carga, error y reintento |
 | Persistencia de la API | Room guarda los consejos y su fecha de actualización; la pantalla funciona sin conexión |
 | Integración con el microservicio | `ConsejoApiService` + `ConsejosServidorRepository` consumen `/api/consejos`; `ConsejosServidorScreen` permite listar, crear, editar y eliminar con avisos de error |
-| Pruebas | 32 pruebas unitarias de la app con Kotest, JUnit5, MockK y corrutinas de prueba; 6 pruebas del microservicio |
+| Pruebas | 58 pruebas unitarias de la app con Kotest, JUnit5, MockK y corrutinas de prueba; 6 pruebas del microservicio |
 | Microservicio | Spring Boot 3.5 con CRUD de consejos en `/api/consejos`, validación y base H2 persistente |
 
 ## Relación con las actividades del curso
