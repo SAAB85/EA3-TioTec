@@ -111,4 +111,23 @@ class ConsejosServidorViewModelTest : StringSpec({
         viewModel.uiState.value.error shouldBe
             "No se pudo guardar el consejo. Intenta de nuevo."
     }
+    "el título vacío o muy corto no es válido" {
+        val repositorio = mockk<ConsejosServidorRepository>()
+        coEvery { repositorio.listar() } returns consejos
+        val viewModel = ConsejosServidorViewModel(repositorio)
+
+        viewModel.validarTitulo("") shouldBe "El título es obligatorio"
+        viewModel.validarTitulo("ab") shouldBe "El título debe tener al menos 3 caracteres"
+        viewModel.validarTitulo("Respaldo") shouldBe null
+    }
+
+    "la descripción debe tener al menos 10 caracteres" {
+        val repositorio = mockk<ConsejosServidorRepository>()
+        coEvery { repositorio.listar() } returns consejos
+        val viewModel = ConsejosServidorViewModel(repositorio)
+
+        viewModel.validarDescripcion("corta") shouldBe
+            "La descripción debe tener al menos 10 caracteres"
+        viewModel.validarDescripcion("Haz copias cada semana") shouldBe null
+    }
 })
