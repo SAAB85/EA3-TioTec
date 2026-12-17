@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.apptiotec_n.data.model.ConsejoServidor
+import com.example.apptiotec_n.model.Rol
 import com.example.apptiotec_n.viewmodel.ConsejosServidorViewModel
 import com.example.apptiotec_n.viewmodel.MainViewModel
 
@@ -66,6 +67,10 @@ fun ConsejosServidorScreen(
     consejosViewModel: ConsejosServidorViewModel = viewModel()
 ) {
     val estado by consejosViewModel.uiState.collectAsState()
+
+    // El rol decide si se puede agregar, editar o eliminar.
+    val usuario by viewModel.usuarioActual.collectAsState()
+    val rol = Rol.desdeNombre(usuario?.rol ?: "")
 
     var mostrarFormulario by remember { mutableStateOf(false) }
     var consejoEnEdicion by remember { mutableStateOf<ConsejoServidor?>(null) }
@@ -100,14 +105,16 @@ fun ConsejosServidorScreen(
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = {
-                    consejoEnEdicion = null
-                    mostrarFormulario = true
-                },
-                icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Agregar") }
-            )
+            if (rol.puedeEditarConsejos) {
+                ExtendedFloatingActionButton(
+                    onClick = {
+                        consejoEnEdicion = null
+                        mostrarFormulario = true
+                    },
+                    icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                    text = { Text("Agregar") }
+                )
+            }
         }
     ) { innerPadding ->
         when {
@@ -247,6 +254,8 @@ fun ConsejosServidorScreen(
                         TarjetaConsejoServidor(
                             consejo = consejo,
                             habilitado = !estado.guardando,
+                            puedeEditar = rol.puedeEditarConsejos,
+                            puedeEliminar = rol.puedeEliminarConsejos,
                             onEditar = {
                                 consejoEnEdicion = consejo
                                 mostrarFormulario = true
@@ -262,6 +271,7 @@ fun ConsejosServidorScreen(
     if (mostrarFormulario) {
         FormularioConsejoDialog(
             consejo = consejoEnEdicion,
+            consejosViewModel = consejosViewModel,
             onCancelar = { mostrarFormulario = false },
             onGuardar = { consejo ->
                 consejosViewModel.guardar(consejo)
@@ -286,6 +296,8 @@ fun ConsejosServidorScreen(
 private fun TarjetaConsejoServidor(
     consejo: ConsejoServidor,
     habilitado: Boolean,
+    puedeEditar: Boolean,
+    puedeEliminar: Boolean,
     onEditar: () -> Unit,
     onEliminar: () -> Unit
 ) {
@@ -310,15 +322,19 @@ private fun TarjetaConsejoServidor(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            IconButton(onClick = onEditar, enabled = habilitado) {
-                Icon(Icons.Default.Edit, contentDescription = "Editar")
+            if (puedeEditar) {
+                IconButton(onClick = onEditar, enabled = habilitado) {
+                    Icon(Icons.Default.Edit, contentDescription = "Editar")
+                }
             }
-            IconButton(onClick = onEliminar, enabled = habilitado) {
-                Icon(
-                    Icons.Default.Delete,
-                    contentDescription = "Eliminar",
-                    tint = MaterialTheme.colorScheme.error
-                )
+            if (puedeEliminar) {
+                IconButton(onClick = onEliminar, enabled = habilitado) {
+                    Icon(
+                        Icons.Default.Delete,
+                        contentDescription = "Eliminar",
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
             }
         }
     }
@@ -327,6 +343,7 @@ private fun TarjetaConsejoServidor(
 @Composable
 private fun FormularioConsejoDialog(
     consejo: ConsejoServidor?,
+    consejosViewModel: ConsejosServidorViewModel,
     onCancelar: () -> Unit,
     onGuardar: (ConsejoServidor) -> Unit
 ) {
@@ -334,7 +351,10 @@ private fun FormularioConsejoDialog(
     var descripcion by remember(consejo) {
         mutableStateOf(consejo?.descripcion.orEmpty())
     }
-    val valido = titulo.isNotBlank() && descripcion.isNotBlank()
+    // Los errores se muestran recién después de apretar Guardar.
+    var mostrarErrores by remember { mutableStateOf(false) }
+    val errorTitulo = consejosViewModel.validarTitulo(titulo)
+    val errorDescripcion = consejosViewModel.validarDescripcion(descripcion)
 
     AlertDialog(
         onDismissRequest = onCancelar,
@@ -347,6 +367,10 @@ private fun FormularioConsejoDialog(
                     value = titulo,
                     onValueChange = { titulo = it },
                     label = { Text("Título") },
+                    isError = mostrarErrores && errorTitulo != null,
+                    supportingText = {
+                        if (mostrarErrores && errorTitulo != null) Text(errorTitulo)
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -355,6 +379,10 @@ private fun FormularioConsejoDialog(
                     value = descripcion,
                     onValueChange = { descripcion = it },
                     label = { Text("Descripción") },
+                    isError = mostrarErrores && errorDescripcion != null,
+                    supportingText = {
+                        if (mostrarErrores && errorDescripcion != null) Text(errorDescripcion)
+                    },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -363,15 +391,18 @@ private fun FormularioConsejoDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    onGuardar(
-                        ConsejoServidor(
-                            id = consejo?.id ?: 0L,
-                            titulo = titulo.trim(),
-                            descripcion = descripcion.trim()
+                    if (errorTitulo == null && errorDescripcion == null) {
+                        onGuardar(
+                            ConsejoServidor(
+                                id = consejo?.id ?: 0L,
+                                titulo = titulo.trim(),
+                                descripcion = descripcion.trim()
+                            )
                         )
-                    )
-                },
-                enabled = valido
+                    } else {
+                        mostrarErrores = true
+                    }
+                }
             ) {
                 Text("Guardar")
             }

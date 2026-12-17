@@ -93,6 +93,19 @@ class ConsejosServidorViewModel(
         }
     }
 
+    // Validaciones del formulario de consejo: viven aquí y no en la pantalla.
+    fun validarTitulo(titulo: String): String? = when {
+        titulo.isBlank() -> "El título es obligatorio"
+        titulo.trim().length < 3 -> "El título debe tener al menos 3 caracteres"
+        else -> null
+    }
+
+    fun validarDescripcion(descripcion: String): String? = when {
+        descripcion.isBlank() -> "La descripción es obligatoria"
+        descripcion.trim().length < 10 -> "La descripción debe tener al menos 10 caracteres"
+        else -> null
+    }
+
     private companion object {
         const val ERROR_CONEXION =
             "No se pudo conectar con el microservicio. Revisa que esté en ejecución y que la URL sea accesible desde el teléfono."
