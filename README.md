@@ -185,20 +185,20 @@ Para compilar desde la terminal:
 ./gradlew assembleDebug
 ```
 
-Para generar el APK firmado de entrega:
+Para generar el APK firmado de entrega, en Android Studio:
+**Build → Generate Signed App Bundle or APK → APK**, elegir el keystore, escribir
+sus claves y seleccionar la variante **release**.
 
-```
-./gradlew assembleRelease
-```
+El APK firmado queda en `app/release/app-release.apk`. La firma usa el keystore
+`tiotec-nuevo.jks` (alias `key0`). Es una clave de demostración académica.
 
-El APK firmado queda en `app/build/outputs/apk/release/app-release.apk`. La firma usa el
-keystore `tiotec-release.jks` (alias `tiotec`) y las credenciales de
-`keystore.properties`. Es una clave de demostración académica: en un proyecto real
-no se subiría al repositorio. Si no existe `keystore.properties`, el build genera
-`app-release-unsigned.apk` y el resto del proyecto compila igual.
+El keystore no se versiona en GitHub. El zip de entrega en AVA lo incluye en
+`firma/tiotec-nuevo.jks`, junto al APK firmado en `APK/app-release.apk`, como pide
+la rúbrica (IE3.3.1).
 
-El keystore y `keystore.properties` no se versionan en GitHub, pero el zip de
-entrega sí los incluye junto al APK firmado, como pide la rúbrica (IE3.3.1).
+También se puede firmar desde la terminal con `./gradlew assembleRelease` si se crea
+un `keystore.properties` (no versionado) con `storeFile`, `storePassword`, `keyAlias`
+y `keyPassword`; sin ese archivo el build genera `app-release-unsigned.apk`.
 
 ## Pruebas
 
@@ -260,5 +260,5 @@ https://trello.com/b/f0eKbBfy/ep2-tiotec
 | Guía 14 — API REST con Retrofit | `ApiService`, `ConsejosRepository` y `ConsejosScreen` |
 | Guía 15 — Pruebas unitarias y de UI | `app/src/test/` y `ProfileScreenTest` |
 | Actividad 2.5 — Persistencia con Room | `data/local/` (`@Entity`, DAOs y `@Database`) |
-| Actividad 3.3 — APK firmado | `signingConfig` en `app/build.gradle.kts` y `tiotec-release.jks` |
+| Actividad 3.3 — APK firmado | `signingConfig` en `app/build.gradle.kts` y `tiotec-nuevo.jks` |
 | EA3 / EP4 — Microservicio Spring Boot | `microservicio/` (entidad, repositorio, controlador y H2) |
