@@ -221,11 +221,6 @@ microservicio usan `@SpringBootTest` con MockMvc y H2 en memoria.
 - Spring Boot 3.5.6 + Spring Data JPA + H2 (microservicio)
 - Android Studio, Gradle 9.6
 
-## Planificación
-
-El avance y el reparto de tareas se registran en el tablero de Trello del equipo:
-https://trello.com/b/f0eKbBfy/ep2-tiotec
-
 ## Estado del proyecto
 
 | Indicador | Estado |
